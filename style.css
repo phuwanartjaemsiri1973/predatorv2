@@ -1,0 +1,456 @@
+body.theme-dark-green {
+    margin: 0;
+    background: #000;
+    color: #aaffaa;
+    font-family: Arial, sans-serif;
+}
+
+
+/* Background Video */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}
+
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 20px;
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* กล่องรายการเมนู */
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+/* สีปกติของเมนู */
+.nav ul li a {
+    color: #00ff80;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 20px;
+    transition: 0.25s;
+}
+
+/* อัน active เวลาหน้าไหนกำลังเปิด */
+.nav a.active {
+    border-bottom: 2px solid #00ff88;
+}
+
+/* ✔ hover สีขาว + เรืองแสง */
+.nav ul li a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px #ffffff;
+    transform: translateY(-2px);
+}
+
+
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-top: 20%;
+}
+
+
+.btn-primary {
+    background: #00ff88;
+    padding: 15px 100px;
+    color: #000;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* Content Boxes */
+.page-bg {
+    background: url('picture/bg.jpg') center/cover fixed;
+}
+
+
+.content-box {
+    width: 70%;
+    margin: 100px auto;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #00ff88;
+}
+
+
+/* เอฟเฟกต์ Reveal แบบเด้งขึ้น */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+
+/* เมื่ออยู่ในจอบนจอจะโผล่ขึ้นมา */
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== SPECIES SECTION ===== */
+
+.species-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.species-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 80px;
+}
+
+/* ปรับให้รูปเท่ากัน */
+.species-box img {
+    width: 350px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #00ff99;
+}
+
+/* ตัวหนังสือ */
+.species-box .text {
+    max-width: 500px;
+    color: #e0ffe0;
+}
+
+.species-box h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.species-box p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* ===== ANIMATION ===== */
+
+/* เริ่มซ่อน */
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+    transition: all 0.8s ease-out;
+}
+
+/* รูปเลื่อนจากซ้าย */
+.reveal-left {
+    transform: translateX(-80px);
+}
+
+/* ข้อความเลื่อนจากขวา */
+.reveal-right {
+    transform: translateX(80px);
+}
+
+/* โชว์เมื่อติดจอ */
+.reveal-left.show,
+.reveal-right.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.hero .btn-primary {
+    margin-top: 5px;
+    /* เลื่อนลง 40px */
+    display: inline-block;
+}
+
+/* Weapons Page Layout */
+.content-section {
+    width: 90%;
+    max-width: 1000px;
+    margin: 120px auto;
+}
+
+.page-title {
+    text-align: center;
+    color: #00ff80;
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px #00ff80;
+}
+
+/* Weapon Item */
+.weapon-box {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    margin-bottom: 50px;
+    border: 2px solid #00ff80;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #00ff80;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Reverse item layout every other row */
+.weapon-box:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.weapon-img {
+    width: 300px;
+    height: 350px;
+    object-fit: cover;
+    border: 2px solid #00ff80;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #00ff80;
+}
+
+.weapon-text h2 {
+    color: #00ff80;
+    margin-bottom: 10px;
+}
+
+.weapon-text p {
+    color: #e0ffe8;
+}
+
+/* Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    padding: 40px 5%;
+}
+
+.movie-card {
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00ff88;
+    transition: 0.3s;
+}
+
+.movie-card h3 {
+    margin-top: 12px;
+    font-size: 18px;
+    color: #00ff88;
+    text-shadow: 0 0 5px #00ff88;
+}
+
+.movie-card:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00ff88;
+}
+
+.movie-card:hover h3 {
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffffff;
+}
+
+.movie-card a {
+    display: block;
+    text-decoration: none;
+}
+
+
+
+body {
+    background-color: #111;
+    font-family: Arial, sans-serif;
+    color: #e0ffe0;
+    margin: 0;
+    padding: 0;
+}
+
+.me-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.me-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 80px;
+    flex-wrap: wrap;
+}
+
+.me-box img {
+    width: 350px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #00ff99;
+    box-shadow: 0 0 15px #00ff99;
+    transition: 0.3s;
+}
+
+.me-box img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #00ff99;
+}
+
+.me-box .text {
+    max-width: 500px;
+}
+
+.me-box h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #00ff99;
+    text-shadow: 0 0 5px #00ff99;
+}
+
+.me-box p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.me-box a {
+    color: #00ff99;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.me-box a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffffff;
+}
+
+
+.gallery-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    text-align: center;
+    color: #e0ffe0;
+}
+
+.gallery-container h2 {
+    font-size: 36px;
+    color: #00ff88;
+    text-shadow: 0 0 5px #00ff88;
+    margin-bottom: 10px;
+}
+
+.gallery-container p {
+    margin-bottom: 30px;
+    font-size: 18px;
+    color: #a0ffa0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.gallery-item {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+    transition: 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #00ff88;
+}
+
+.caption {
+    margin-top: 8px;
+    font-size: 16px;
+    color: #00ff88;
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 3px solid #00ff88;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #00ff88;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: #00ff88;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close:hover {
+    color: #ffffff;
+}
